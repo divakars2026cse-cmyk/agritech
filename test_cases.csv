@@ -1,0 +1,29 @@
+Test ID,Scenario,Test input/action,Expected result,Actual result/status
+TC01,Create equipment,Add Tractor with valid name capacity unit rate condition,Equipment saved and unique ID displayed,To be executed
+TC02,Duplicate identifier,Attempt duplicate equipment/farmer/booking ID through data file or ID policy,Duplicate rejected,To be executed
+TC03,Search existing record,Search a valid booking ID,Matching booking displayed,To be executed
+TC04,Search missing record,Search unknown booking ID,Not-found message,To be executed
+TC05,Modify record,Modify existing equipment/farmer/booking,Updated values saved,To be executed
+TC06,Invalid mandatory field,Submit blank farmer name or purpose,Input rejected,To be executed
+TC07,Register related entity,Register farmer with valid details,Farmer saved,To be executed
+TC08,Unknown reference,Create booking with unknown farmer/equipment ID,Transaction rejected,To be executed
+TC09,Valid transaction,Create booking with valid IDs and dates,Booking recorded,To be executed
+TC10,Invalid quantity/value,Enter zero/negative capacity or rate,Invalid value rejected,To be executed
+TC11,Availability check,Create overlapping booking for same equipment,Second booking prevented,To be executed
+TC12,Status update,Return a booked item,Status becomes Returned,To be executed
+TC13,Invalid status transition,Return an already returned booking,Operation rejected,To be executed
+TC14,Cancel transaction,Cancel eligible pending transaction,Not implemented in baseline; add if required,Gap
+TC15,Process multiple requests,Create multiple bookings in sequence,Each processed and stored,To be executed
+TC16,Calculate charge,Book equipment for multiple days,Daily rate multiplied by inclusive days,To be executed
+TC17,Partial payment,Record payment below total due,Outstanding recalculated,To be executed
+TC18,Summary report,Open reports with booking data,Revenue/monthly summary displayed,To be executed
+TC19,Exception report,Open overdue report,Only overdue entries displayed,To be executed
+TC20,Sort records,Sort equipment by rate,Ascending rate order,To be executed
+TC21,Search/filter,Search by booking ID / report overdue filter,Matching entries only,To be executed
+TC22,Boundary condition,Use valid month-end and leap-day date,Date validation handles boundary,To be executed
+TC23,No data available,Run report with empty data files,Informative empty result,To be executed
+TC24,Save records,Exit after adding records,Data files written,To be executed
+TC25,Reload records,Restart application,Previous records restored,To be executed
+TC26,Missing file,Remove one data file and restart,Missing file handled as empty dataset; verify,To be executed
+TC27,Binary persistence,Write/read binary record set,Not implemented in baseline; add binary round-trip,Gap
+TC28,Invalid menu option,Enter 99,Error displayed and menu continues,To be executed
